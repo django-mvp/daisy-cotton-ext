@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     # The base components this package builds on. Below "mvp", so the shell
     # keeps its own copies of the components both packages carry.
     "daisy_cotton",
+    # Stacks the header, body and footer parts of django-mvp's card.
+    "mvp_layout",
     "crispy_forms",
     "mvp_forms",
 ]

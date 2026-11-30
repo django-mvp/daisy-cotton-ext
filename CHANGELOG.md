@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- daisy-cotton 0.3 is now required, in place of 0.1.3 to 0.2. A project on daisy-cotton 0.3.0 can
+  install this package again.
+
 ## [v0.5.1] - 2026-11-29
 
 ## [v0.5.0] - 2026-10-12

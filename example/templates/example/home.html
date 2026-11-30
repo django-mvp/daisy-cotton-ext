@@ -98,17 +98,20 @@
       </c-slot>
       {% for kind in catalogue %}
         <c-section.col>
-          <c-mvp.card title="{{ kind.label }}">
-            <p>{{ kind.lead }}</p>
-            <c-points class="mt-6">
-              {% for family in kind.families %}
-                <c-points.point>
-                  <c-link href="{{ family.url }}" text="{{ family.label }}" />
-                  {{ family.summary }}
-                </c-points.point>
-              {% endfor %}
-            </c-points>
-          </c-mvp.card>
+          <c-card>
+            <c-card.header title="{{ kind.label }}" />
+            <c-card.body>
+              <p>{{ kind.lead }}</p>
+              <c-points class="mt-6">
+                {% for family in kind.families %}
+                  <c-points.point>
+                    <c-link href="{{ family.url }}" text="{{ family.label }}" />
+                    {{ family.summary }}
+                  </c-points.point>
+                {% endfor %}
+              </c-points>
+            </c-card.body>
+          </c-card>
         </c-section.col>
       {% endfor %}
     </c-section>
@@ -121,23 +124,32 @@
       </c-slot>
       <c-section.col>
         <c-reveal.enter>
-          <c-mvp.card title="Not an application">
-            No models, views, forms, URLs or migrations. What a block says comes from the template author, never from a queryset.
-          </c-mvp.card>
+          <c-card>
+            <c-card.header title="Not an application" />
+            <c-card.body>
+              No models, views, forms, URLs or migrations. What a block says comes from the template author, never from a queryset.
+            </c-card.body>
+          </c-card>
         </c-reveal.enter>
       </c-section.col>
       <c-section.col>
         <c-reveal.enter>
-          <c-mvp.card title="Not a CSS framework">
-            daisyUI, its themes and the page reset come from your project. The stylesheet here carries only the utilities its own blocks need.
-          </c-mvp.card>
+          <c-card>
+            <c-card.header title="Not a CSS framework" />
+            <c-card.body>
+              daisyUI, its themes and the page reset come from your project. The stylesheet here carries only the utilities its own blocks need.
+            </c-card.body>
+          </c-card>
         </c-reveal.enter>
       </c-section.col>
       <c-section.col>
         <c-reveal.enter>
-          <c-mvp.card title="Not page templates">
-            Blocks only. You pick the ones you want and put the page together yourself. There is no one-tag landing page.
-          </c-mvp.card>
+          <c-card>
+            <c-card.header title="Not page templates" />
+            <c-card.body>
+              Blocks only. You pick the ones you want and put the page together yourself. There is no one-tag landing page.
+            </c-card.body>
+          </c-card>
         </c-reveal.enter>
       </c-section.col>
     </c-section>

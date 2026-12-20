@@ -9,6 +9,7 @@ import importlib
 import re
 
 import pytest
+from django.core.management import call_command
 from django.urls import clear_url_caches, reverse, reverse_lazy
 
 from example import blocks, urls
@@ -50,6 +51,12 @@ class TestComponentPages:
             )
         )
         assert response.status_code == 404
+
+
+class TestTheDemoProject:
+    @pytest.mark.django_db
+    def test_it_passes_djangos_system_checks(self) -> None:
+        call_command("check")
 
 
 class TestTheGallery:

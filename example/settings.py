@@ -34,7 +34,7 @@ INSTALLED_APPS = [
     "daisy_cotton_ext",
     "example",
     "django_cotton",
-    # Development only: it serves component source, so its pages answer only under DEBUG.
+    # Development only: it serves component source, so it answers only under DEBUG.
     "django_cotton_gallery",
     "django_browser_reload",
     "easy_icons",

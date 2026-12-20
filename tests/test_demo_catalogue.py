@@ -5,12 +5,13 @@ URLconf and these tests all read, so the failure worth guarding against is a
 component named in one of them and missing from another.
 """
 
+import importlib
 import re
 
 import pytest
-from django.urls import reverse, reverse_lazy
+from django.urls import clear_url_caches, reverse, reverse_lazy
 
-from example import blocks
+from example import blocks, urls
 
 
 class TestComponentPages:
@@ -48,6 +49,34 @@ class TestComponentPages:
                 "component", kwargs={"family": "nonexistent", "component": "centred"}
             )
         )
+        assert response.status_code == 404
+
+
+class TestTheGallery:
+    @pytest.fixture
+    def urlconf_loaded_without_debug(self, settings):
+        # The URLconf is imported at the first request, which may come after
+        # DEBUG has changed from what the menu saw at startup.
+        settings.DEBUG = False
+        importlib.reload(urls)
+        clear_url_caches()
+        yield
+        importlib.reload(urls)
+        clear_url_caches()
+
+    @pytest.mark.usefixtures("urlconf_loaded_without_debug")
+    def test_pages_render_whatever_debug_was_when_the_urlconf_loaded(
+        self, client, settings
+    ) -> None:
+        settings.DEBUG = True
+
+        assert client.get(reverse("home")).status_code == 200
+
+    def test_it_is_not_served_outside_development(self, client, settings) -> None:
+        settings.DEBUG = False
+
+        response = client.get(reverse("django_cotton_gallery:index"))
+
         assert response.status_code == 404
 
 

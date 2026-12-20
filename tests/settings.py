@@ -23,7 +23,13 @@ from example.settings import INSTALLED_APPS as DEMO_INSTALLED_APPS  # noqa: E402
 # Less the component gallery, whose startup notice would land in every test run.
 INSTALLED_APPS = [app for app in DEMO_INSTALLED_APPS if app != "django_cotton_gallery"]
 
-__all__ = ["AUTH_USER_MODEL", "EASY_ICONS", "FLEX_MENUS", "INSTALLED_APPS", "MVP_CONFIG"]
+__all__ = [
+    "AUTH_USER_MODEL",
+    "EASY_ICONS",
+    "FLEX_MENUS",
+    "INSTALLED_APPS",
+    "MVP_CONFIG",
+]
 
 # Not borrowed: the demo's browser-reload middleware rewrites the response body.
 MIDDLEWARE = [

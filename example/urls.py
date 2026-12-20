@@ -11,7 +11,14 @@ from example.views import ComponentView, HomeView, PreviewView
 
 
 def development_only(view):
-    """Return ``view``, answering 404 unless DEBUG is on when the request arrives."""
+    """Wrap a view so it answers 404 unless DEBUG is on when the request arrives.
+
+    Args:
+        view: The view to wrap.
+
+    Returns:
+        The wrapped view.
+    """
 
     @wraps(view)
     def wrapped(request, *args, **kwargs):

@@ -13,6 +13,7 @@ ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"]
 # Borrowed from the demo so the suite renders the pages the demo serves. The app
 # order is load-bearing: the demo owns `base.html` only while "example" is above "mvp".
 from example.settings import (  # noqa: E402
+    AUTH_USER_MODEL,
     EASY_ICONS,
     FLEX_MENUS,
     MVP_CONFIG,
@@ -22,7 +23,13 @@ from example.settings import INSTALLED_APPS as DEMO_INSTALLED_APPS  # noqa: E402
 # Less the component gallery, whose startup notice would land in every test run.
 INSTALLED_APPS = [app for app in DEMO_INSTALLED_APPS if app != "django_cotton_gallery"]
 
-__all__ = ["EASY_ICONS", "FLEX_MENUS", "INSTALLED_APPS", "MVP_CONFIG"]
+__all__ = [
+    "AUTH_USER_MODEL",
+    "EASY_ICONS",
+    "FLEX_MENUS",
+    "INSTALLED_APPS",
+    "MVP_CONFIG",
+]
 
 # Not borrowed: the demo's browser-reload middleware rewrites the response body.
 MIDDLEWARE = [
@@ -31,6 +38,8 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    # Applies each person's timezone and language.
+    "mvp.middleware.PreferencesMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]

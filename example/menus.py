@@ -58,20 +58,6 @@ def family_entries(family: Family, kind: str, section: str) -> list[MenuItem]:
     return entries
 
 
-# The gallery is routed under DEBUG only, so reversing its URL raises elsewhere.
-# The entry is built on the same condition, or its link would be a 500.
-gallery_entries = (
-    [
-        MenuItem(
-            name="gallery",
-            url=reverse_lazy("django_cotton_gallery:index"),
-            extra_context={"label": "Component gallery", "icon": "gallery"},
-        )
-    ]
-    if settings.DEBUG
-    else []
-)
-
 AppMenu.extend(
     [
         MenuItem(
@@ -79,7 +65,13 @@ AppMenu.extend(
             view_name="home",
             extra_context={"label": "Home", "icon": "home"},
         ),
-        *gallery_entries,
+        # Shown on the same per-request check the gallery's own pages answer on.
+        MenuItem(
+            name="gallery",
+            url=reverse_lazy("django_cotton_gallery:index"),
+            check=lambda request, **kwargs: settings.DEBUG,
+            extra_context={"label": "Component gallery", "icon": "gallery"},
+        ),
         *[
             MenuGroup(
                 name=f"section-{kind}",

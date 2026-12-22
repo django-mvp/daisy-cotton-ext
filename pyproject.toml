@@ -11,7 +11,7 @@ requires-python = ">=3.12,<4.0"
 # The host supplies daisyUI and its theme
 # (docs/adr/0002-stylesheet-carries-what-a-host-cannot.md). daisy-cotton supplies the
 # base components these are built from (docs/adr/0007-built-from-daisy-cotton-components.md).
-dependencies = ["django>=5.2", "django-cotton>=2.6", "daisy-cotton>=0.3.0,<0.4"]
+dependencies = ["django>=5.2", "django-cotton>=2.6", "daisy-cotton>=0.4.0,<0.5"]
 keywords = ["django", "tailwind", "daisyui", "components", "landing-page", "cotton"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -44,7 +44,7 @@ dev = [
 ]
 
 [tool.uv.sources]
-mvp-shared = { git = "https://github.com/django-mvp/shared.git", tag = "v0.6.0" }
+mvp-shared = { git = "https://github.com/django-mvp/shared.git", tag = "v0.7.0" }
 
 [build-system]
 requires = ["hatchling"]

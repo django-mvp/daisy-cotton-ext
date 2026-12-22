@@ -34,11 +34,13 @@ INSTALLED_APPS = [
     "daisy_cotton_ext",
     "example",
     "django_cotton",
-    # Development only: it serves component source, so urls.py mounts it under DEBUG.
+    # Development only: it serves component source, so it answers only under DEBUG.
     "django_cotton_gallery",
     "django_browser_reload",
     "easy_icons",
     "flex_menu",
+    # Stores each person's preferences. django-mvp requires it.
+    "object_preferences",
     "mvp",
     # The base components this package builds on. Below "mvp", so the shell
     # keeps its own copies of the components both packages carry.
@@ -55,6 +57,8 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    # Applies each person's timezone and language.
+    "mvp.middleware.PreferencesMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # Last, because it rewrites the response body and anything that compresses
@@ -63,6 +67,10 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = "example.urls"
+
+# django-mvp stores each person's preferences on the user model, so the demo has
+# one of its own.
+AUTH_USER_MODEL = "example.User"
 
 TEMPLATES = [
     {

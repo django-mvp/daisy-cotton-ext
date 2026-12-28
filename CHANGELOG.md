@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+<!-- scriv-insert-here -->
+
+## [v0.5.3] - 2026-12-28
+
+### Changed
+
+- CI no longer runs on draft pull requests, and a change that only touches documentation skips the test suite. The required checks keep their names and report as passed. A failing test run on `main` opens a "Tests failing on main" issue, and changes are recorded as files in `changelog.d/`.
+
+- daisy-cotton 0.4 is now required, in place of 0.3. A project on daisy-cotton 0.4.0 can install
+  this package again.
+
+- Tested with daisy-cotton 0.4.1 and django-mvp 0.53.0; mvp-shared 0.8.0 is used for development tooling.
+
 ## [v0.5.2] - 2026-11-30
 
 ### Changed
